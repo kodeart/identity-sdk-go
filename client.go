@@ -35,7 +35,7 @@ type ClientConfig struct {
 	KeepaliveTimeout time.Duration // keepalive pong wait (default: 20s)
 
 	CookieDomain   string `env:"IDENTITY_COOKIE_DOMAIN" envDefault:""`
-	CookieSecure   bool   `env:"IDENTITY_COOKIE_SECURE" envDefault:"false"`
+	CookieSecure   bool   `env:"IDENTITY_COOKIE_SECURE" envDefault:"true"`
 	CookieHttpOnly bool   `env:"IDENTITY_COOKIE_HTTPONLY" envDefault:"true"`
 
 	JWTIssuer        string        `env:"IDENTITY_JWT_ISSUER,required" envDefault:"identity.service"`
