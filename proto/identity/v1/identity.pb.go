@@ -182,8 +182,6 @@ type SignInResponse struct {
 	MfaRequired      bool                   `protobuf:"varint,7,opt,name=mfaRequired,proto3" json:"mfaRequired,omitempty"`
 	MfaTicket        string                 `protobuf:"bytes,8,opt,name=mfaTicket,proto3" json:"mfaTicket,omitempty"`
 	AvailableFactors []*MfaFactor           `protobuf:"bytes,9,rep,name=availableFactors,proto3" json:"availableFactors,omitempty"`
-	NatsJwt          string                 `protobuf:"bytes,10,opt,name=natsJwt,proto3" json:"natsJwt,omitempty"`
-	NatsUrls         string                 `protobuf:"bytes,11,opt,name=natsUrls,proto3" json:"natsUrls,omitempty"`
 	AuthMethods      []string               `protobuf:"bytes,12,rep,name=authMethods,proto3" json:"authMethods,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -273,20 +271,6 @@ func (x *SignInResponse) GetAvailableFactors() []*MfaFactor {
 		return x.AvailableFactors
 	}
 	return nil
-}
-
-func (x *SignInResponse) GetNatsJwt() string {
-	if x != nil {
-		return x.NatsJwt
-	}
-	return ""
-}
-
-func (x *SignInResponse) GetNatsUrls() string {
-	if x != nil {
-		return x.NatsUrls
-	}
-	return ""
 }
 
 func (x *SignInResponse) GetAuthMethods() []string {
@@ -3928,7 +3912,7 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\aR\bpassword\"E\n" +
 	"\x15SignInProviderRequest\x12,\n" +
-	"\rproviderToken\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rproviderToken\"\x9c\x03\n" +
+	"\rproviderToken\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rproviderToken\"\x85\x03\n" +
 	"\x0eSignInResponse\x12 \n" +
 	"\vaccessToken\x18\x02 \x01(\tR\vaccessToken\x12\"\n" +
 	"\frefreshToken\x18\x03 \x01(\tR\frefreshToken\x12\x1c\n" +
@@ -3937,11 +3921,9 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x04user\x18\x06 \x01(\v2\x18.identity.v1.SessionUserR\x04user\x12 \n" +
 	"\vmfaRequired\x18\a \x01(\bR\vmfaRequired\x12\x1c\n" +
 	"\tmfaTicket\x18\b \x01(\tR\tmfaTicket\x12B\n" +
-	"\x10availableFactors\x18\t \x03(\v2\x16.identity.v1.MfaFactorR\x10availableFactors\x12\x18\n" +
-	"\anatsJwt\x18\n" +
-	" \x01(\tR\anatsJwt\x12\x1a\n" +
-	"\bnatsUrls\x18\v \x01(\tR\bnatsUrls\x12 \n" +
-	"\vauthMethods\x18\f \x03(\tR\vauthMethods\"}\n" +
+	"\x10availableFactors\x18\t \x03(\v2\x16.identity.v1.MfaFactorR\x10availableFactors\x12 \n" +
+	"\vauthMethods\x18\f \x03(\tR\vauthMethodsJ\x04\b\n" +
+	"\x10\vJ\x04\b\v\x10\fR\anatsJwtR\bnatsUrls\"}\n" +
 	"\tMfaFactor\x12.\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x1a.identity.v1.MfaFactorTypeR\x04type\x12\"\n" +
 	"\fcredentialId\x18\x02 \x01(\tR\fcredentialId\x12\x1c\n" +
