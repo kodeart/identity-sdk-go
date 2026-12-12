@@ -1886,6 +1886,7 @@ type CreateUserRequest struct {
 	Exclusions    []string               `protobuf:"bytes,13,rep,name=exclusions,proto3" json:"exclusions,omitempty"`
 	Metadata      *structpb.Struct       `protobuf:"bytes,4,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	ExternalId    string                 `protobuf:"bytes,5,opt,name=externalId,proto3" json:"externalId,omitempty"`
+	TenantId      string                 `protobuf:"bytes,6,opt,name=tenantId,proto3" json:"tenantId,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1965,6 +1966,13 @@ func (x *CreateUserRequest) GetMetadata() *structpb.Struct {
 func (x *CreateUserRequest) GetExternalId() string {
 	if x != nil {
 		return x.ExternalId
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
 	}
 	return ""
 }
@@ -2370,6 +2378,7 @@ type ListUsersRequest struct {
 	Size          int32                  `protobuf:"varint,1,opt,name=size,proto3" json:"size,omitempty"`
 	Page          string                 `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
 	Sort          string                 `protobuf:"bytes,3,opt,name=sort,proto3" json:"sort,omitempty"`
+	TenantId      string                 `protobuf:"bytes,4,opt,name=tenantId,proto3" json:"tenantId,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2421,6 +2430,13 @@ func (x *ListUsersRequest) GetPage() string {
 func (x *ListUsersRequest) GetSort() string {
 	if x != nil {
 		return x.Sort
+	}
+	return ""
+}
+
+func (x *ListUsersRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
 	}
 	return ""
 }
@@ -4033,7 +4049,7 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x0fGetUserResponse\x12%\n" +
 	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\">\n" +
 	"\x1aGetUserPermissionsResponse\x12 \n" +
-	"\vpermissions\x18\x01 \x03(\tR\vpermissions\"\xbe\x02\n" +
+	"\vpermissions\x18\x01 \x03(\tR\vpermissions\"\xe7\x02\n" +
 	"\x11CreateUserRequest\x12F\n" +
 	"\vcredentials\x18\x01 \x01(\v2\x1c.identity.v1.UserCredentialsB\x06\xbaH\x03\xc8\x01\x01R\vcredentials\x12+\n" +
 	"\vdisplayName\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18\x14R\vdisplayName\x12\x14\n" +
@@ -4045,21 +4061,23 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\bmetadata\x18\x04 \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12'\n" +
 	"\n" +
 	"externalId\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18@R\n" +
-	"externalId\";\n" +
+	"externalId\x12'\n" +
+	"\btenantId\x18\x06 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\btenantId\";\n" +
 	"\x12CreateUserResponse\x12%\n" +
-	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"\x81\x02\n" +
+	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"\x91\x02\n" +
 	"\x11UpdateUserRequest\x12#\n" +
 	"\x06userId\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x06userId\x12%\n" +
 	"\x04user\x18\x02 \x01(\v2\x11.identity.v1.UserR\x04user\x12'\n" +
 	"\n" +
 	"externalId\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\n" +
-	"externalId\x12w\n" +
+	"externalId\x12\x86\x01\n" +
 	"\n" +
-	"updateMask\x18\x04 \x01(\v2\x1a.google.protobuf.FieldMaskB;\xbaH8\xc8\x01\x01\xe2\x012\"0\n" +
+	"updateMask\x18\x04 \x01(\v2\x1a.google.protobuf.FieldMaskBJ\xbaHG\xc8\x01\x01\xe2\x01A\"?\n" +
 	"\x10user.displayName\n" +
 	"\n" +
 	"user.roles\n" +
-	"\x10user.lastLoginAtR\n" +
+	"\x10user.lastLoginAt\n" +
+	"\ruser.tenantIdR\n" +
 	"updateMask\";\n" +
 	"\x12UpdateUserResponse\x12%\n" +
 	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"5\n" +
@@ -4071,11 +4089,12 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x11BlockUserResponse\"6\n" +
 	"\x12UnblockUserRequest\x12 \n" +
 	"\x06userId\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x06userId\"\x15\n" +
-	"\x13UnblockUserResponse\"i\n" +
+	"\x13UnblockUserResponse\"\x92\x01\n" +
 	"\x10ListUsersRequest\x12\x1b\n" +
 	"\x04size\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04size\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\tR\x04page\x12$\n" +
-	"\x04sort\x18\x03 \x01(\tB\x10\xbaH\rr\vR\x03ascR\x04descR\x04sort\"P\n" +
+	"\x04sort\x18\x03 \x01(\tB\x10\xbaH\rr\vR\x03ascR\x04descR\x04sort\x12'\n" +
+	"\btenantId\x18\x04 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\btenantId\"P\n" +
 	"\x11ListUsersResponse\x12'\n" +
 	"\x05users\x18\x01 \x03(\v2\x11.identity.v1.UserR\x05users\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\"\xa1\x02\n" +
